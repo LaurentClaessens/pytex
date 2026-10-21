@@ -1,13 +1,14 @@
-import sys
+from typing import Any
 
 from pytex.src.options import Options
 from pytex.src.all import FileToLogCode
 from pytex.src.utilities_c import verif_grep
+from pytex.src.utilities import ciao
+from pytex.src.utilities import dprint
 from pytex.src.future_verification import future_reference_verification
-_ = [sys]
+_:Any = ciao, dprint
 
 
-dprint = print
 
 
 def do_latex_more(options):
@@ -26,10 +27,6 @@ def do_latex_more(options):
 
 def RunMe(my_request):
     options = Options(my_request)
-    try:
-        options.myRequest.run_prerequistes(options)
-    except AttributeError:
-        pass
     if options.Sortie.rough_source:
         options.create_rough_source(options.source_filename)
 

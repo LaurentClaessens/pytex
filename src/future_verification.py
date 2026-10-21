@@ -9,7 +9,7 @@ _ = ciao
 
 
 def future_reference_verification(options, fast=True):
-    r"""
+    """
     Print the list of references that are made to the future.
 
     If fast is true, make more assumptions on the LaTeX code.
@@ -92,11 +92,14 @@ def future_reference_verification(options, fast=True):
     concerned_files:set[Path] = set()
     total_futur = 0
     hexdigests = []
+    delimiter = "\n --------------------------- \n"
+    print(delimiter)
     for warning in future_warnings:
         # The function `has_to_be_printed` is defined in
         # the file `lst_foo.py`.
         if options.my_request.has_to_be_printed(warning):
             warning.output()
+            print(delimiter)
             hexdigests.append(warning.hexdigest)
             total_futur += 1
             for futur_file in warning.concerned_files:
@@ -106,9 +109,9 @@ def future_reference_verification(options, fast=True):
     for hexdigest in hexdigests:
         print(hexdigest)
     print(f"Number of future references: {total_futur}")
-    print("concerend files:")
 
     cf = list(concerned_files)
     cf.sort(key=lambda x:x.name)
+    print(f"{len(cf)} concerend files:")
     for futur_file in cf:
-        print(futur_file)
+        print(futur_file.name)

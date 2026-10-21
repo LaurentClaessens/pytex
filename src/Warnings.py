@@ -42,8 +42,8 @@ class LaTeXWarning:
             for key, line in self.options.grep(command, self.label):
                 filename = key[0]
                 line_number = key[1]
-                a.append(str(filename))
-                a.append(f"\n{line_number}: {line}\n")
+                a.append(f"+{line_number} {filename}")
+                a.append(f"{line}\n")
         return "\n".join(a)
 
 

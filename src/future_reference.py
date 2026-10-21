@@ -4,6 +4,11 @@
 
 from pathlib import Path
 
+from colorama import Fore
+from colorama import Style
+
+from pytex.src.utilities import ColorOutput
+
 """Abstraction around a future reference."""
 
 
@@ -24,14 +29,12 @@ class FutureReference:
 
     def output(self):
         """Print self."""
-        print("")
-        print("----------------------------")
-        print("")
         linenumber = self.ref_line.linenumber
         rel_path = self.ref_line.filename
         filepath = rel_path
-        print(f"+{linenumber}  {filepath}")
-        colored_label = f"\033[0;33;33m{self.tested_label}\033[0;47;33m"
+        with ColorOutput("green"):
+            print(f"+{linenumber}  {filepath}")
+        colored_label = Fore.MAGENTA + self.tested_label + Style.RESET_ALL
         str_line = self.ref_line.string
         print(str_line.replace(self.tested_label, colored_label))
 
@@ -39,10 +42,15 @@ class FutureReference:
         # Thus the myRequest.append lines will appear
         # by pairs of linked files.
 
-        print(f"{self.label_line.filename}: {self.label_line.linenumber}")
+        print("")
+        linenumber = self.label_line.linenumber
+        filepath = self.label_line.filename
+        with ColorOutput("yellow"):
+            print(f"+{linenumber}  {filepath}")
 
         str_line = self.label_line.string
-        colored_label = f"\033[0;33;33m{self.tested_label}\033[0;47;33m"
+
+
         print(str_line.replace(self.tested_label, colored_label))
 
         print("hash: ", self.hexdigest)

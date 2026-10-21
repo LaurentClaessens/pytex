@@ -276,7 +276,7 @@ class ColorOutput:
     def __exit__(self, *args):
         """Reset all the colors"""
         _ = args
-        print(Style.RESET_ALL)
+        print(Style.RESET_ALL, end="")
 
     def __enter__(self):
         """Initiate the requested color."""
@@ -301,9 +301,9 @@ class ColorOutput:
             "white": Back.WHITE}
 
         if self.fg:
-            print(fg_correspondance[self.fg])
+            print(fg_correspondance[self.fg], end="")
         if self.bg:
-            print(bg_correspondance[self.bg])
+            print(bg_correspondance[self.bg], end="")
 
     def __call__(self, fun):
         """Turn the color outpus to a context manager"""
