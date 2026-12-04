@@ -43,6 +43,11 @@ class Options:
     ___instance = None
 
     @staticmethod
+    def reset():
+        """Remove the existing instance, so we can create a new one."""
+        Options.___instance = None
+
+    @staticmethod
     def get_instance()->'Options':
         if Options.___instance is not None:
             return Options.___instance

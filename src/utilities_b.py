@@ -1,11 +1,17 @@
 
 """Some not so generic utilities related to pytex."""
 
+from typing import TYPE_CHECKING
+
 import os
 import sys
+import time
 from pathlib import Path
 
 from pytex.src.utilities import dprint
+
+if TYPE_CHECKING:
+    from pytex.src.tracked_file import TrackedFile
 
 _ = dprint
 
@@ -165,3 +171,11 @@ def get_tex_files(directory:Path)->list[Path]:
         if is_tex_file(elem):
             answer.append(elem)
     return answer
+
+
+def wait_modified(tfiles:list['TrackedFile']):
+    while True:
+        time.sleep(1)
+        for tfile in tfiles:
+            if tfile.is_modified():
+                return 
