@@ -175,7 +175,7 @@ def get_tex_files(directory:Path)->list[Path]:
 
 def wait_modified(tfiles:list['TrackedFile']):
     while True:
-        time.sleep(1)
+        time.sleep(0.5)
         for tfile in tfiles:
             if tfile.is_modified():
                 return 
